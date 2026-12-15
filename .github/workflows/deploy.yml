@@ -14,6 +14,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
 
       # The plugin loads vendor/autoload.php, so the package needs the production autoloader.
       - name: Install production dependencies
@@ -41,9 +43,11 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ZIP: ${{ steps.deploy.outputs.zip-path }}
+          # Through env, not ${{ }} inside the script: a tag name may contain "$(...)".
+          TAG: ${{ github.event.release.tag_name }}
         run: |
           if [ -z "$ZIP" ] || [ ! -f "$ZIP" ]; then
             echo "::error::The deploy action produced no zip (zip-path='$ZIP'). Check that generate-zip is set under with:."
             exit 1
           fi
-          gh release upload "${{ github.event.release.tag_name }}" "$ZIP" --clobber
+          gh release upload "$TAG" "$ZIP" --clobber
