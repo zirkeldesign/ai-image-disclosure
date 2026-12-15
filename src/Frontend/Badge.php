@@ -110,6 +110,7 @@ final class Badge
             ? '/^\s*'.$tag.'/'
             : '/<[a-z]+\b(?=[^>]*\b'.preg_quote($carrier, '/').'\b)'.substr($tag, 1).'/i';
 
-        return preg_replace($pattern, '$0'.$badge, $tags->get_updated_html(), 1) ?? $html;
+        // The label is plain text to preg_replace too: a "$1" or "\0" in it must not act as a back-reference.
+        return preg_replace($pattern, '$0'.addcslashes($badge, '\\$'), $tags->get_updated_html(), 1) ?? $html;
     }
 }

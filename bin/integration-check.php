@@ -102,6 +102,9 @@ update_option('aiid_position', 'bottom-left');
 update_option('aiid_label', 'Made with AI');
 $moved = $render("<!-- wp:image {\"id\":{$ai}} --><figure class=\"wp-block-image\"><img src=\"{$url}\" alt=\"\" class=\"wp-image-{$ai}\"/></figure><!-- /wp:image -->");
 $check('changing the default moves images left on "Default", label follows the setting', str_contains($moved, 'aiid--bottom-left') && str_contains($moved, '>Made with AI<'));
+update_option('aiid_label', 'KI $0 \\1');
+$literal = $render("<!-- wp:image {\"id\":{$ai}} --><figure class=\"wp-block-image\"><img src=\"{$url}\" alt=\"\" class=\"wp-image-{$ai}\"/></figure><!-- /wp:image -->");
+$check('a "$" or "\\" in the label is printed as typed', str_contains($literal, '>KI $0 \\1</span>') && substr_count($literal, '<figure') === 1);
 delete_option('aiid_position');
 delete_option('aiid_label');
 
