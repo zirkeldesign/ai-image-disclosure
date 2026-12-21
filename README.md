@@ -1,6 +1,12 @@
+![Zirkel AI Image Disclosure](.wordpress-org/banner-1544x500.png)
+
 # Zirkel AI Image Disclosure
 
 Labels AI-generated images in WordPress with a small, accessible badge. CSS only, no frontend JavaScript; recognises AI images from IPTC and C2PA metadata on upload. The wordpress.org description is in [readme.txt](readme.txt).
+
+![The AI-generated label on a cover block](.wordpress-org/screenshot-1.png)
+
+On WordPress.org: [wordpress.org/plugins/zirkel-ai-image-disclosure](https://wordpress.org/plugins/zirkel-ai-image-disclosure/), with all screenshots.
 
 ## How it works
 
