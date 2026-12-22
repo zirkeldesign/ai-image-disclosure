@@ -32,7 +32,27 @@ if (! function_exists('update_option')) {
     }
 }
 
+if (! function_exists('delete_option')) {
+    function delete_option(string $name): bool
+    {
+        unset($GLOBALS['__aiid_options'][$name]);
+
+        return true;
+    }
+}
+
+if (! function_exists('delete_metadata')) {
+    /** Test stub. Records "type:key" of each delete-all call. */
+    function delete_metadata(string $type, int $objectId, string $key, mixed $value = '', bool $deleteAll = false): bool
+    {
+        $GLOBALS['__aiid_deleted_meta'][] = $type.':'.$key.($deleteAll ? ':all' : '');
+
+        return true;
+    }
+}
+
 function aiid_reset_options(): void
 {
     $GLOBALS['__aiid_options'] = [];
+    $GLOBALS['__aiid_deleted_meta'] = [];
 }

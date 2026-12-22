@@ -74,6 +74,10 @@ Clear your page cache first. Then check that the image is shown in one of the su
 
 No. It does not connect to any external service.
 
+= What happens to the markings when I delete the plugin? =
+
+They stay on the images, so they are back when you install the plugin again; only the settings are removed. To remove the markings as well, tick "Also remove the AI markings from all images" under Settings > Media before you delete the plugin.
+
 = Where do I report a security issue? =
 
 Please do not post it in an issue or the support forum. Report it privately through [GitHub security advisories](https://github.com/zirkeldesign/ai-image-disclosure/security/advisories/new). We confirm receipt, fix it, and credit you in the changelog unless you prefer not to be named.

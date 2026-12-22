@@ -20,6 +20,9 @@ final class Settings
 
     public const ALT = 'aiid_alt';
 
+    /** Read by uninstall.php: only with this on do the markings on images go too. */
+    public const DELETE_DATA = 'aiid_delete_data';
+
     public static function label(): string
     {
         $label = trim((string) get_option(self::LABEL, ''));
@@ -77,6 +80,7 @@ final class Settings
         register_setting('media', self::DETECT, ['type' => 'string', 'sanitize_callback' => $toggle]);
         register_setting('media', self::FILENAME, ['type' => 'string', 'sanitize_callback' => $toggle]);
         register_setting('media', self::ALT, ['type' => 'string', 'sanitize_callback' => $toggle]);
+        register_setting('media', self::DELETE_DATA, ['type' => 'string', 'sanitize_callback' => $toggle]);
 
         add_settings_section(
             'aiid',
@@ -90,6 +94,18 @@ final class Settings
         add_settings_field(self::LABEL, __('Label text', 'zirkel-ai-image-disclosure'), [$this, 'renderLabel'], 'media', 'aiid', ['label_for' => self::LABEL]);
         add_settings_field(self::POSITION, __('Default position', 'zirkel-ai-image-disclosure'), [$this, 'renderPosition'], 'media', 'aiid', ['label_for' => self::POSITION]);
         add_settings_field('aiid_options', __('Options', 'zirkel-ai-image-disclosure'), [$this, 'renderToggles'], 'media', 'aiid');
+        add_settings_field(self::DELETE_DATA, __('When the plugin is deleted', 'zirkel-ai-image-disclosure'), [$this, 'renderDeleteData'], 'media', 'aiid');
+    }
+
+    public function renderDeleteData(): void
+    {
+        printf(
+            '<label><input type="hidden" name="%1$s" value="0"><input type="checkbox" name="%1$s" value="1"%2$s> %3$s</label><p class="description">%4$s</p>',
+            esc_attr(self::DELETE_DATA),
+            checked(self::toggle(self::DELETE_DATA, false), true, false),
+            esc_html__('Also remove the AI markings from all images', 'zirkel-ai-image-disclosure'),
+            esc_html__('Off by default: the markings stay on the images, so they are back when the plugin is installed again. The settings on this page are removed either way.', 'zirkel-ai-image-disclosure')
+        );
     }
 
     public function renderLabel(): void
