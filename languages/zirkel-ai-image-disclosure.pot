@@ -175,5 +175,5 @@ msgid "Also remove the AI markings from all images"
 msgstr ""
 
 #: src/Settings.php
-msgid "Off by default: the markings stay on the images, so they are back when the plugin is installed again. The settings on this page are removed either way."
+msgid "Off by default: the markings stay on the images, so they are back when the plugin is installed again. This plugin's settings are removed either way."
 msgstr ""

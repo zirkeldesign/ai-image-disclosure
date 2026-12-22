@@ -175,5 +175,5 @@ msgid "Also remove the AI markings from all images"
 msgstr "Auch die KI-Kennzeichnungen aller Bilder entfernen"
 
 #: src/Settings.php
-msgid "Off by default: the markings stay on the images, so they are back when the plugin is installed again. The settings on this page are removed either way."
-msgstr "Standardmäßig aus: Die Kennzeichnungen bleiben an den Bildern und sind nach einer Neuinstallation wieder da. Die Einstellungen auf dieser Seite werden in jedem Fall entfernt."
+msgid "Off by default: the markings stay on the images, so they are back when the plugin is installed again. This plugin's settings are removed either way."
+msgstr "Standardmäßig aus: Die Kennzeichnungen bleiben an den Bildern und sind nach einer Neuinstallation wieder da. Die Einstellungen dieses Plugins werden in jedem Fall entfernt."

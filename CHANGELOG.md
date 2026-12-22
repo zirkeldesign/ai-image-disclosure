@@ -4,7 +4,7 @@ Technical changes for developers. The user-facing changelog is in `readme.txt`.
 
 ## Unreleased
 
-- Deleting the plugin keeps the `_aiid_generated`, `_aiid_position` and `_aiid_source` meta unless the new toggle `aiid_delete_data` (Settings > Media, stored as "1"/"0", off by default) is on. The options are always removed. Before, uninstall always deleted the markings.
+- Deleting the plugin keeps the `_aiid_generated`, `_aiid_position` and `_aiid_source` meta unless the new toggle `aiid_delete_data` (Settings > Media, stored as "1"/"0", off by default) is on. The options are always removed. On a network uninstall now visits every site and follows each site's own toggle; before, it only cleaned the main site and always deleted the markings there.
 
 ## 1.0.1
 

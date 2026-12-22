@@ -43,3 +43,13 @@ it('keeps the markings when the switch was turned off again', function (): void 
 
     expect($GLOBALS['__aiid_deleted_meta'])->toBe([]);
 });
+
+it('follows the choice of each site on a network', function (): void {
+    $GLOBALS['__aiid_sites'] = [1, 2];
+    $GLOBALS['__aiid_site_options'] = [1 => [Settings::LABEL => 'KI'], 2 => [Settings::LABEL => 'KI', Settings::DELETE_DATA => '1']];
+
+    aiid_run_uninstall();
+
+    expect($GLOBALS['__aiid_site_options'])->toBe([1 => [], 2 => []])
+        ->and($GLOBALS['__aiid_deleted_meta'])->toBe(['2:post:_aiid_generated:all', '2:post:_aiid_position:all', '2:post:_aiid_source:all']);
+});

@@ -104,7 +104,7 @@ final class Settings
             esc_attr(self::DELETE_DATA),
             checked(self::toggle(self::DELETE_DATA, false), true, false),
             esc_html__('Also remove the AI markings from all images', 'zirkel-ai-image-disclosure'),
-            esc_html__('Off by default: the markings stay on the images, so they are back when the plugin is installed again. The settings on this page are removed either way.', 'zirkel-ai-image-disclosure')
+            esc_html__('Off by default: the markings stay on the images, so they are back when the plugin is installed again. This plugin\'s settings are removed either way.', 'zirkel-ai-image-disclosure')
         );
     }
 
