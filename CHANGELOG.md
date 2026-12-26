@@ -2,9 +2,10 @@
 
 Technical changes for developers. The user-facing changelog is in `readme.txt`.
 
-## Unreleased
+## 1.1.0
 
-- Deleting the plugin keeps the `_aiid_generated`, `_aiid_position` and `_aiid_source` meta unless the new toggle `aiid_delete_data` (Settings > Media, stored as "1"/"0", off by default) is on. The options are always removed. On a network uninstall now visits every site and follows each site's own toggle; before, it only cleaned the main site and always deleted the markings there.
+- Deleting the plugin keeps the `_aiid_generated`, `_aiid_position` and `_aiid_source` meta unless the new toggle `aiid_delete_data` (Settings > Media, stored as "1"/"0", off by default) is on. The options are always removed. On a network, the uninstall now visits every site and follows each site's own toggle; before, it only cleaned the main site and always deleted the markings there.
+- `Frontend\Badge` escapes the badge for the `preg_replace` replacement string, so a label containing `$0` or `\1` is printed as typed instead of being read as a back-reference. `bin/integration-check.php` covers it.
 
 ## 1.0.1
 
