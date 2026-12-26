@@ -2,6 +2,10 @@
 
 Technical changes for developers. The user-facing changelog is in `readme.txt`.
 
+## Unreleased
+
+- Deleting the plugin keeps the `_aiid_generated`, `_aiid_position` and `_aiid_source` meta unless the new toggle `aiid_delete_data` (Settings > Media, stored as "1"/"0", off by default) is on. The options are always removed. On a network uninstall now visits every site and follows each site's own toggle; before, it only cleaned the main site and always deleted the markings there.
+
 ## 1.0.1
 
 - Tested with WordPress 7.2. Verified against WordPress 7.2 RC1: Pint, PHPStan, 23 unit tests and Plugin Check on the built zip (0 errors, 0 warnings); upload detection through the client-side media pipeline and the badge on the frontend, including the scaled image.
