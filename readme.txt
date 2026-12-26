@@ -4,7 +4,7 @@ Tags: ai, ai-generated, eu ai act, images, label
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 1.0.1
+Stable tag: 1.1.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -93,6 +93,11 @@ Please open an issue on [GitHub](https://github.com/zirkeldesign/ai-image-disclo
 3. The settings under Settings > Media.
 
 == Changelog ==
+
+= 1.1.0 =
+* Added: Setting under Settings > Media to also remove the AI markings from all images when the plugin is deleted. By default the markings now stay, so they are back when the plugin is installed again.
+* Fixed: On a multisite network, deleting the plugin follows each site's own setting instead of only cleaning the main site.
+* Fixed: A label containing "$" or "\" is printed as typed.
 
 = 1.0.1 =
 * Improved: tested and confirmed compatible with WordPress 7.2.
